@@ -27,7 +27,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@types/node": "^25.9.9",
+    "@types/node": "^25.9.12",
     "eslint": "^9.39.5",
     "eslint-plugin-astro": "^1.7.0",
     "pagefind": "^1.6.0",
