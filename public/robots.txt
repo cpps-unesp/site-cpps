@@ -1,0 +1,8 @@
+# Arquivo estático: servido sem acionar o Worker. O EmDash teria um robots.txt
+# próprio, mas montado a cada acesso com uma consulta ao banco.
+User-agent: *
+# A busca pública (só itens publicados) fica liberada: o /llms.txt a anuncia.
+Allow: /_emdash/api/search
+Disallow: /_emdash/
+
+Sitemap: https://cpps.franca.unesp.br/sitemap.xml
