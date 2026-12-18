@@ -5,6 +5,10 @@ const { aparencia } = Astro.props as { aparencia: Aparencia };
 
 const currentYear = new Date().getFullYear();
 
+// Link discreto para o painel do EmDash, para quem edita o site.
+const idioma = Astro.url.pathname.split('/')[1];
+const textoAdmin = idioma === 'en' ? 'Site admin' : idioma === 'es' ? 'Administración' : 'Área administrativa';
+
 // Ícones do Font Awesome (carregado no BaseLayout) por rede.
 const icones: Record<string, string> = {
   instagram: 'fa-brands fa-instagram',
@@ -28,6 +32,11 @@ const icones: Record<string, string> = {
       {aparencia.rodapeTexto && (
         <p class="mt-2 text-sm whitespace-pre-line opacity-90">{aparencia.rodapeTexto}</p>
       )}
+      <p class="mt-2 text-xs">
+        <a href="/_emdash/admin" rel="nofollow" class="underline opacity-75 hover:opacity-100 focus:opacity-100">
+          {textoAdmin}
+        </a>
+      </p>
     </div>
     {aparencia.redes.length > 0 && (
       <ul class="flex gap-4 text-xl">
