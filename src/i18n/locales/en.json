@@ -2,6 +2,7 @@
   "titulo": "UNESP Franca | Center for Political and Social Research",
   "descricao": "Center for Political and Social Research of the São Paulo State University (UNESP), Franca campus",
   "texts": {
+    "adminLink": "Site admin",
     "languageUnavailable": "Not available",
     "notFound": "Page not found",
     "notFoundDescription": "The page you are looking for does not exist or has been moved.",

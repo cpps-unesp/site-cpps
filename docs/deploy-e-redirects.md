@@ -26,13 +26,13 @@ A configuração fica em `wrangler.jsonc`; o build gera a versão completa em `d
 
 ## Ambiente de teste
 
-Para experimentar sem mexer no conteúdo de verdade, há um site separado em https://cpps-site-teste.cpps-franca.workers.dev: o Worker `cpps-site-teste`, com banco, bucket e sessões próprios (bloco `env.teste` do `wrangler.jsonc`, que não herda bindings nem vars da produção). Serve para testar mudanças grandes, como uma atualização do EmDash, e para ensaiar a migração para o domínio. Enquanto existir, ocupa 1 dos 5 crons e 1 dos 10 bancos da conta gratuita.
+Para experimentar sem mexer no conteúdo de verdade, há um site separado em https://cpps-site-teste.cpps-franca.workers.dev: o Worker `cpps-site-teste`, com banco, bucket e sessões próprios (bloco `env.teste` do `wrangler.jsonc`, que não herda bindings nem vars da produção). Serve para testar mudanças grandes, como uma atualização do EmDash. Enquanto existir, ocupa 1 dos 5 crons e 1 dos 10 bancos da conta gratuita.
 
 Como foi montado, como publicar uma versão nova, o que o teste mostrou e como apagar tudo: [ambiente-de-teste.md](ambiente-de-teste.md).
 
-## Produção antes do domínio
+## Produção
 
-De 09/10 a 18/12/2026 o site com o EmDash ficou só em https://cpps-site.cpps-franca.workers.dev, enquanto `cpps.franca.unesp.br` apontava para o Pages. Desde 18/12/2026 ele responde no domínio e o workers.dev está desligado ([migração](#migração-para-o-domínio)). Os passos abaixo ficam como registro, para montar outro site do mesmo jeito.
+Desde 18/12/2026 o site com o EmDash está em https://cpps.franca.unesp.br, e o conteúdo é editado em https://cpps.franca.unesp.br/_emdash/admin. De 09/10 a 18/12/2026 ele respondeu em https://cpps-site.cpps-franca.workers.dev, endereço que foi desligado depois da [troca de domínio](#domínio).
 
 | Recurso | Nome |
 |---|---|
@@ -47,7 +47,7 @@ Como foi montado, para refazer em outro site:
    ```bash
    npx wrangler d1 create cpps-site --location enam
    ```
-2. Faça o build com o endereço workers.dev, para o serviço de imagens aceitar a mídia de lá:
+2. Faça o build com o endereço workers.dev, para o serviço de imagens aceitar a mídia de lá (só na montagem; depois da troca de domínio o build não precisa disso):
    ```bash
    EMDASH_SITE_URL=https://cpps-site.cpps-franca.workers.dev npm run build
    ```
@@ -75,31 +75,25 @@ Como foi montado, para refazer em outro site:
    ```
 8. Convide pelo menos mais um administrador (Usuários → Convidar usuário).
 
-Falta fazer os passos 7 e 8.
+Falta fazer os passos 7 e 8 (em 18/12/2026 havia um administrador só).
 
-O `wrangler.jsonc` não fixa `EMDASH_SITE_URL` na produção: cada chave de acesso vale para o endereço em que foi criada, e o login no workers.dev continua funcionando durante a migração. Conferido em 09/10/2026: as 57 páginas do sitemap respondem com o mesmo status do site atual, com as diferenças de texto já esperadas ([ambiente-de-teste.md](ambiente-de-teste.md#conteúdo-igual-ao-site-atual)), e o servidor leva 60 ms por página na mediana.
+O `wrangler.jsonc` não fixa `EMDASH_SITE_URL` na produção: cada chave de acesso vale para o endereço em que foi criada, e o login no workers.dev continuou funcionando durante a migração. Conferido em 09/10/2026: as 57 páginas do sitemap respondem com o mesmo status do site atual, com as diferenças de texto já esperadas ([ambiente-de-teste.md](ambiente-de-teste.md#conteúdo-igual-ao-site-atual)), e o servidor leva 60 ms por página na mediana.
 
-## Migração para o domínio
+## Domínio
 
-Quando o conteúdo estiver pronto, como no guia [Move to a New Domain](https://docs.emdashcms.com/guides/change-domain/) do EmDash. Ensaie antes no ambiente de teste.
+Feito em 18/12/2026, como no guia [Move to a New Domain](https://docs.emdashcms.com/guides/change-domain/) do EmDash e do mesmo jeito que o TransfoPress e o JFB. Como está montado:
 
-**Estado em 18/12/2026.** Passos 2, 3, 4 e a parte do `workers_dev` do passo 6 feitos: a rota `cpps.franca.unesp.br/*` (zona `cppsunesp.org`) foi criada no painel, e não no `wrangler.jsonc`, porque uma lista de `routes` no arquivo substituiria as rotas do Worker a cada deploy; o `site:url` do EmDash é `https://cpps.franca.unesp.br`; e o workers.dev foi desligado. Pendências:
+- O TI da Unesp mantém `cpps.franca.unesp.br` como CNAME para `proxy.cppsunesp.org`. Na zona `cppsunesp.org` (conta da Cloudflare do CPPS), `cpps.franca.unesp.br` é um **custom hostname** (Cloudflare for SaaS, que dá o certificado HTTPS), e uma **rota** `cpps.franca.unesp.br/*` liga o nome ao Worker `cpps-site`. A rota e o custom hostname foram criados no painel (ou pela API) e ficam fora do `wrangler.jsonc`: um `"routes"` lá trocaria as rotas do painel pelas do arquivo a cada deploy.
+- `proxy.cppsunesp.org`, `cppsunesp.org` e os intermediários dos outros sites (`jfb-site`, `transfopressbrasil-site`) são CNAME para `fallback.cppsunesp.org` (a Fallback Origin dos custom hostnames). Uma regra de redirecionamento da zona manda `cppsunesp.org`, `www.cppsunesp.org` e `proxy.cppsunesp.org` para `https://cpps.franca.unesp.br`, com o mesmo caminho (301).
+- O endereço do site no EmDash é a opção `site:url` do banco, gravada pelo **Change domain** (Settings → General).
+- O `wrangler.jsonc` tem `"workers_dev": false` e `"preview_urls": false`: o site só responde no domínio, sem URLs de prévia de versão. O ambiente de teste religa os dois e continua no workers.dev.
+- O projeto Pages `site-cpps`, que servia o site estático antigo, foi apagado.
 
-- Só há um administrador (passo 1). Convide um segundo.
-- O Pages `site-cpps` ainda atende `cppsunesp.org` e `proxy.cppsunesp.org`, e `proxy.cppsunesp.org` é a origem de fallback dos custom hostnames da zona. Antes de apagar o projeto, confira quais hostnames dependem dessa origem e o que deve ficar em `cppsunesp.org`.
-- Merge na `main` e Workers Builds (passo 5).
+**Login.** Cada chave de acesso vale só para o endereço em que foi criada. Quem só tinha chave no workers.dev perdeu o acesso com o desligamento dele: um administrador convida de novo (Usuários → Convidar usuário). Sem nenhum administrador com acesso, a saída é pelo banco: inserir em `auth_tokens` uma linha `type = 'recovery'` (com `user_id`, `email` e `expires_at`) cujo `hash` é o base64url do SHA-256 dos bytes de um token aleatório, e abrir `/_emdash/api/auth/magic-link/verify?token=<o token em base64url>`, que vale uma vez e permite cadastrar uma chave nova. Por isso é importante ter dois administradores.
 
-1. Antes: pelo menos dois administradores; todos que editam com a sessão aberta no workers.dev, porque é de lá que sai a passagem do login; o que mudou no site atual repetido aqui; e o ponto de restauração do banco anotado (`npx wrangler d1 time-travel info cpps-site`).
-2. Aponte `cpps.franca.unesp.br` para o Worker. O hostname é um custom hostname do Cloudflare for SaaS (CNAME para `proxy.cppsunesp.org`, na zona `cppsunesp.org`), então use uma **rota**, não um *custom domain*. Acrescente ao `wrangler.jsonc` e faça o deploy:
-   ```jsonc
-   "routes": [{ "pattern": "cpps.franca.unesp.br/*", "zone_name": "cppsunesp.org" }],
-   ```
-   A partir daí, quem visita o domínio já vê o site novo. Em `https://cpps.franca.unesp.br/_emdash/admin` deve aparecer a tela de entrada do EmDash.
-3. No admin, em Settings → General → **Change domain**, informe `cpps.franca.unesp.br` e clique em **Check and switch**. Com rota, a verificação automática falha (a Cloudflare não roda o Worker para uma requisição que ele faz à própria rota): use **Use … anyway**.
-4. Cada pessoa, ainda logada no workers.dev, usa **Continue on cpps.franca.unesp.br** em Settings → General e cadastra uma chave de acesso no domínio, em Settings → Security. O link vale uma vez, por 5 minutos. Sem e-mail configurado, quem não fizer isso continua entrando só pelo workers.dev; no ensaio, confira se quem não é administrador vê esse botão.
-5. Desconecte o Pages `site-cpps` do repositório, para ele não tentar publicar o formato novo, faça o merge da branch na `main` e troque a branch de produção do Workers Builds para `main`.
-6. Quando todos entrarem pelo domínio: acrescente `"workers_dev": false` ao `wrangler.jsonc` e faça o deploy, para o site só responder no domínio; tire a variável de build `EMDASH_SITE_URL` do Workers Builds (o domínio já está autorizado no `astro.config.mjs`); e apague o projeto Pages `site-cpps`.
-7. Meça o custo real com tráfego: em Workers → `cpps-site` → Observability, o tempo de CPU das páginas (o limite gratuito é 10 ms; no ambiente de teste, a mediana foi 15 ms e o máximo, 153 ms). Confira também a ligação do cron com o Worker com `npx emdash doctor`.
+**Para desfazer** (voltar ao workers.dev): tire `"workers_dev": false` e `"preview_urls": false` do `wrangler.jsonc` e faça o deploy; apague a rota `cpps.franca.unesp.br/*` na zona `cppsunesp.org`; e apague a linha `site:url` da tabela `options` do banco. O site antigo, estático, está no histórico do Git até o commit anterior à migração.
+
+Depois da troca, meça o custo real com tráfego: em Workers → `cpps-site` → Observability, o tempo de CPU das páginas (no ambiente de teste, a mediana foi 15 ms e o máximo, 153 ms). Confira também a ligação do cron com o Worker com `npx emdash doctor`.
 
 ## Deploys seguintes (Workers Builds)
 
@@ -107,13 +101,11 @@ No painel: Workers & Pages → `cpps-site` (o Worker) → Settings → Builds �
 
 - **Build command:** `npm run build`
 - **Deploy command:** `npx wrangler deploy`
-- **Production branch:** `claude/bold-rubin-cekd64` até a migração; depois, `main`.
-- **Variável de build:** `EMDASH_SITE_URL=https://cpps-site.cpps-franca.workers.dev` até a migração, para as imagens no workers.dev serem otimizadas.
+- **Production branch:** `main`.
+- **Variável de build:** nenhuma. O domínio já está autorizado para as imagens no `astro.config.mjs`.
 - **Builds de outras branches: desligados.** Uma versão de preview roda com os mesmos D1, R2 e KV da produção: abrir o preview de um PR que atualiza o EmDash migraria o banco de produção, e o que for editado no admin do preview iria para o ar. Preview só com banco, bucket e KV próprios (seção "Preview deployments" do guia do EmDash), o que no plano gratuito gasta mais um dos 10 bancos D1.
 
-Enquanto o Pages existir, exclua esta branch das prévias dele (Settings → Build → Branch control): a prévia do Pages desta branch dá 404 em todas as páginas, porque ele não roda o EmDash, e confunde quem abre o link pelo PR.
-
-O `ci.yml` continua validando os PRs (seed, typecheck, lint e build); não faz deploy. Se o Workers Builds não aceitar o `lts/*` do `.nvmrc`, defina a variável de build `NODE_VERSION=24`.
+Em 18/12/2026 o Workers Builds ainda não estava ligado: os deploys foram feitos à mão com `npx wrangler deploy`, por quem cuida do site. O `ci.yml` continua validando os PRs (seed, typecheck, lint e build); não faz deploy. Se o Workers Builds não aceitar o `lts/*` do `.nvmrc`, defina a variável de build `NODE_VERSION=24`.
 
 Deploys seguintes não mexem no conteúdo do banco. Mudanças no modelo de conteúdo (`seed/seed.json`) depois do site no ar seguem o guia [Evolving a Deployed Site](https://docs.emdashcms.com/deployment/schema-evolution/): mudar o seed não altera um banco que já existe.
 

@@ -8,8 +8,7 @@ O EmDash já vem com um servidor MCP ligado (opção `mcp` da integração, `tru
 
 | Ambiente | Endereço do MCP |
 |---|---|
-| Produção, até a migração | `https://cpps-site.cpps-franca.workers.dev/_emdash/api/mcp` |
-| Produção, depois da migração | `https://cpps.franca.unesp.br/_emdash/api/mcp` |
+| Produção | `https://cpps.franca.unesp.br/_emdash/api/mcp` |
 | Teste | `https://cpps-site-teste.cpps-franca.workers.dev/_emdash/api/mcp` |
 | Local (`npm run dev`) | `http://localhost:4321/_emdash/api/mcp` |
 
@@ -25,7 +24,7 @@ Há dois jeitos de entrar, e os dois valem para o endereço em que a pessoa tem 
   - **Outros clientes:** qualquer um que aceite MCP por HTTP (Streamable HTTP) com OAuth.
 - **Token de API.** Para clientes sem OAuth ou para automação: no admin, Configurações → API Tokens, crie um token com os escopos necessários e configure o cliente com o cabeçalho `Authorization: Bearer <token>`. Trate o token como uma senha: não o ponha em arquivo do repositório.
 
-Com o domínio novo (passo 3 da [migração](deploy-e-redirects.md#migração-para-o-domínio)), troque o endereço no `.mcp.json` e reconecte os clientes.
+Quem tinha conectado pelo endereço antigo (workers.dev, desligado em 18/12/2026) precisa remover o conector e conectar de novo pelo domínio.
 
 ### Cuidados
 

@@ -85,7 +85,7 @@ const menu = await getMenuPrincipal(lang, true);
       </section>
     </main>
 
-    <Footer aparencia={APARENCIA_PADRAO} />
+    <Footer aparencia={APARENCIA_PADRAO} lang={lang} />
     <BackToTop lang={lang} />
     <SearchModal lang={lang} texts={texts} />
     <script type="module" src="/scripts/themeSwitcher.js"></script>
@@ -98,6 +98,7 @@ const menu = await getMenuPrincipal(lang, true);
             descricao:
               'This page could not be loaded right now. Please try again in a few minutes.',
             backToHome: 'Back to home',
+            adminLink: 'Site admin',
           },
           es: {
             titulo: 'UNESP Franca | Centro de Investigación Política y Social',
@@ -105,6 +106,7 @@ const menu = await getMenuPrincipal(lang, true);
             descricao:
               'No fue posible cargar esta página ahora. Inténtalo de nuevo en unos minutos.',
             backToHome: 'Volver al inicio',
+            adminLink: 'Administración',
           },
         };
         const cookieMatch = document.cookie.match(/lang=(en|es)/);
@@ -119,6 +121,7 @@ const menu = await getMenuPrincipal(lang, true);
           document.getElementById('erro-descricao').textContent = t.descricao;
           document.getElementById('back-home-text').textContent = t.backToHome;
           document.getElementById('back-home-link').href = '/' + lang + '/';
+          document.getElementById('admin-link').textContent = t.adminLink;
         }
       })();
     </script>

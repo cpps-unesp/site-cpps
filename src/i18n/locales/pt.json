@@ -5,6 +5,7 @@
     "logo": "/imagens/logos/cpps/logo-cpps-01_rev_1.png"
   },
   "texts": {
+    "adminLink": "Área administrativa",
     "languageUnavailable": "Não disponível",
     "notFound": "Página não encontrada",
     "notFoundDescription": "A página que você procura não existe ou foi movida.",

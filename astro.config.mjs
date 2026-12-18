@@ -20,9 +20,9 @@ export default defineConfig({
   // próprio domínio. Sem isso, em produção as imagens saem no tamanho original. O
   // EmDash registra esse padrão sozinho com `siteUrl` (que fixaria a origem do
   // login por passkey e quebraria o admin em localhost) ou, desde a 1.2, com
-  // EMDASH_SITE_URL no ambiente do build. Nos endereços workers.dev (a produção
-  // até a migração e o teste), passe EMDASH_SITE_URL no build com o endereço,
-  // para as imagens deles também serem otimizadas.
+  // EMDASH_SITE_URL no ambiente do build. No ambiente de teste (workers.dev),
+  // passe EMDASH_SITE_URL no build com o endereço dele, para as imagens de lá
+  // também serem otimizadas.
   // Em `astro dev` o EmDash já autoriza a mídia de qualquer origem.
   image: {
     remotePatterns: [
