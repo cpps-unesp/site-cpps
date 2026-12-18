@@ -14,7 +14,7 @@ Registro de como o ambiente de teste do EmDash foi montado em 08/10/2026 e do qu
 | Cron | a cada minuto |
 | Configuração | bloco `env.teste` do `wrangler.jsonc`, na branch `claude/bold-rubin-cekd64` |
 
-Nada aqui aponta para a produção: um ambiente do Wrangler não herda bindings nem vars do bloco principal. Enquanto existir, o teste ocupa 1 dos 5 crons e 1 dos 10 bancos da conta no plano gratuito.
+Nada aqui aponta para a produção: um ambiente do Wrangler não herda bindings nem vars do bloco principal. Herda, porém, `workers_dev` e `preview_urls`, que a produção desliga; por isso o `env.teste` os religa. Enquanto existir, o teste ocupa 1 dos 5 crons e 1 dos 10 bancos da conta no plano gratuito.
 
 O conteúdo veio do `seed/seed.json`, importado na configuração inicial (**Sample content**). O que for editado aqui fica só no teste; o conteúdo de verdade é editado na produção.
 

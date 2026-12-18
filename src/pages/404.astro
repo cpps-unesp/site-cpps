@@ -88,7 +88,7 @@ const menu = await getMenuPrincipal(lang, true);
       </section>
     </main>
 
-    <Footer aparencia={APARENCIA_PADRAO} />
+    <Footer aparencia={APARENCIA_PADRAO} lang={lang} />
     <BackToTop lang={lang} />
     <SearchModal lang={lang} texts={texts} />
     <script type="module" src="/scripts/themeSwitcher.js"></script>
@@ -100,12 +100,14 @@ const menu = await getMenuPrincipal(lang, true);
             notFound: 'Page not found',
             notFoundDescription: 'The page you are looking for does not exist or has been moved.',
             backToHome: 'Back to home',
+            adminLink: 'Site admin',
           },
           es: {
             titulo: 'UNESP Franca | Centro de Investigación Política y Social',
             notFound: 'Página no encontrada',
             notFoundDescription: 'La página que buscas no existe o ha sido movida.',
             backToHome: 'Volver al inicio',
+            adminLink: 'Administración',
           },
         };
         const cookieMatch = document.cookie.match(/lang=(en|es)/);
@@ -120,6 +122,7 @@ const menu = await getMenuPrincipal(lang, true);
           document.getElementById('not-found-desc').textContent = t.notFoundDescription;
           document.getElementById('back-home-text').textContent = t.backToHome;
           document.getElementById('back-home-link').href = '/' + lang + '/';
+          document.getElementById('admin-link').textContent = t.adminLink;
         }
       })();
     </script>

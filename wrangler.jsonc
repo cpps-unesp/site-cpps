@@ -9,7 +9,8 @@
   // chega ao Worker por uma rota (cpps.franca.unesp.br/*) e um custom hostname na
   // zona cppsunesp.org, criados no painel da Cloudflare, e o endereço do EmDash
   // está no banco (Change domain). NÃO ponha "routes" aqui: o deploy trocaria as
-  // rotas do painel pelas daqui. Sem EMDASH_SITE_URL fixo e sem `siteUrl` no
+  // rotas do painel pelas daqui, e, como "routes" é herdado pelo env teste, um
+  // deploy do teste poderia tomar a rota da produção. Sem EMDASH_SITE_URL fixo e sem `siteUrl` no
   // astro.config.mjs, que iria embutido em todo build. Ver "Domínio" em
   // docs/deploy-e-redirects.md.
 
@@ -57,12 +58,15 @@
   // Ambiente de teste: outro Worker (cpps-site-teste), com banco, bucket e sessões
   // próprios, em https://cpps-site-teste.cpps-franca.workers.dev. Um ambiente não
   // herda bindings nem vars daqui de cima, então nada aponta para a produção. O
-  // placement vale para os dois. Build com CLOUDFLARE_ENV=teste; ver "Ambiente de
+  // placement, "workers_dev" e "preview_urls" são herdados: o teste sobrescreve os
+  // dois últimos para continuar no workers.dev. Build com CLOUDFLARE_ENV=teste; ver "Ambiente de
   // teste" em docs/deploy-e-redirects.md.
   "env": {
     "teste": {
-      // O teste continua no workers.dev (a produção desliga o dela lá em cima).
+      // O teste continua no workers.dev, com URLs de prévia (a produção desliga os
+      // dois lá em cima).
       "workers_dev": true,
+      "preview_urls": true,
       // A passkey de quem entra no admin de teste fica presa a este endereço.
       "vars": {
         "EMDASH_SITE_URL": "https://cpps-site-teste.cpps-franca.workers.dev",

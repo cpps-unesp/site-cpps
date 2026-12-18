@@ -2,6 +2,7 @@
   "titulo": "UNESP Franca | Centro de Investigación Política y Social",
   "descricao": "Centro de Investigación Política y Social de la Universidad Estadual Paulista (UNESP), campus Franca",
   "texts": {
+    "adminLink": "Administración",
     "languageUnavailable": "No disponible",
     "notFound": "Página no encontrada",
     "notFoundDescription": "La página que buscas no existe o ha sido movida.",

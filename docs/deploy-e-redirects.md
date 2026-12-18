@@ -26,7 +26,7 @@ A configuração fica em `wrangler.jsonc`; o build gera a versão completa em `d
 
 ## Ambiente de teste
 
-Para experimentar sem mexer no conteúdo de verdade, há um site separado em https://cpps-site-teste.cpps-franca.workers.dev: o Worker `cpps-site-teste`, com banco, bucket e sessões próprios (bloco `env.teste` do `wrangler.jsonc`, que não herda bindings nem vars da produção). Serve para testar mudanças grandes, como uma atualização do EmDash, e para ensaiar a migração para o domínio. Enquanto existir, ocupa 1 dos 5 crons e 1 dos 10 bancos da conta gratuita.
+Para experimentar sem mexer no conteúdo de verdade, há um site separado em https://cpps-site-teste.cpps-franca.workers.dev: o Worker `cpps-site-teste`, com banco, bucket e sessões próprios (bloco `env.teste` do `wrangler.jsonc`, que não herda bindings nem vars da produção). Serve para testar mudanças grandes, como uma atualização do EmDash. Enquanto existir, ocupa 1 dos 5 crons e 1 dos 10 bancos da conta gratuita.
 
 Como foi montado, como publicar uma versão nova, o que o teste mostrou e como apagar tudo: [ambiente-de-teste.md](ambiente-de-teste.md).
 
@@ -86,12 +86,12 @@ Feito em 18/12/2026, como no guia [Move to a New Domain](https://docs.emdashcms.
 - O TI da Unesp mantém `cpps.franca.unesp.br` como CNAME para `proxy.cppsunesp.org`. Na zona `cppsunesp.org` (conta da Cloudflare do CPPS), `cpps.franca.unesp.br` é um **custom hostname** (Cloudflare for SaaS, que dá o certificado HTTPS), e uma **rota** `cpps.franca.unesp.br/*` liga o nome ao Worker `cpps-site`. A rota e o custom hostname foram criados no painel (ou pela API) e ficam fora do `wrangler.jsonc`: um `"routes"` lá trocaria as rotas do painel pelas do arquivo a cada deploy.
 - `proxy.cppsunesp.org`, `cppsunesp.org` e os intermediários dos outros sites (`jfb-site`, `transfopressbrasil-site`) são CNAME para `fallback.cppsunesp.org` (a Fallback Origin dos custom hostnames). Uma regra de redirecionamento da zona manda `cppsunesp.org`, `www.cppsunesp.org` e `proxy.cppsunesp.org` para `https://cpps.franca.unesp.br`, com o mesmo caminho (301).
 - O endereço do site no EmDash é a opção `site:url` do banco, gravada pelo **Change domain** (Settings → General).
-- O `wrangler.jsonc` tem `"workers_dev": false` e `"preview_urls": false`: o site só responde no domínio. O ambiente de teste continua no workers.dev.
+- O `wrangler.jsonc` tem `"workers_dev": false` e `"preview_urls": false`: o site só responde no domínio, sem URLs de prévia de versão. O ambiente de teste religa os dois e continua no workers.dev.
 - O projeto Pages `site-cpps`, que servia o site estático antigo, foi apagado.
 
-**Login.** Cada chave de acesso vale só para o endereço em que foi criada. Quem só tinha chave no workers.dev perdeu o acesso com o desligamento dele: um administrador convida de novo (Usuários → Convidar usuário), ou, sem outro administrador, siga a recuperação por `auth_tokens` descrita no histórico do projeto.
+**Login.** Cada chave de acesso vale só para o endereço em que foi criada. Quem só tinha chave no workers.dev perdeu o acesso com o desligamento dele: um administrador convida de novo (Usuários → Convidar usuário). Sem nenhum administrador com acesso, a saída é pelo banco: inserir em `auth_tokens` uma linha `type = 'recovery'` (com `user_id`, `email` e `expires_at`) cujo `hash` é o base64url do SHA-256 dos bytes de um token aleatório, e abrir `/_emdash/api/auth/magic-link/verify?token=<o token em base64url>`, que vale uma vez e permite cadastrar uma chave nova. Por isso é importante ter dois administradores.
 
-**Para desfazer** (voltar ao workers.dev): tire `"workers_dev": false` do `wrangler.jsonc` e faça o deploy; apague a rota `cpps.franca.unesp.br/*` na zona `cppsunesp.org`; e apague a linha `site:url` da tabela `options` do banco. O site antigo, estático, está no histórico do Git até o commit anterior à migração.
+**Para desfazer** (voltar ao workers.dev): tire `"workers_dev": false` e `"preview_urls": false` do `wrangler.jsonc` e faça o deploy; apague a rota `cpps.franca.unesp.br/*` na zona `cppsunesp.org`; e apague a linha `site:url` da tabela `options` do banco. O site antigo, estático, está no histórico do Git até o commit anterior à migração.
 
 Depois da troca, meça o custo real com tráfego: em Workers → `cpps-site` → Observability, o tempo de CPU das páginas (no ambiente de teste, a mediana foi 15 ms e o máximo, 153 ms). Confira também a ligação do cron com o Worker com `npx emdash doctor`.
 
