@@ -32,7 +32,7 @@ Como foi montado, como publicar uma versão nova, o que o teste mostrou e como a
 
 ## Produção antes do domínio
 
-Desde 09/10/2026 o site com o EmDash está no ar em https://cpps-site.cpps-franca.workers.dev, e é lá que o conteúdo é editado. O endereço oficial, `cpps.franca.unesp.br`, continua apontando para o Pages até a [migração](#migração-para-o-domínio); até lá, o que for publicado no site atual precisa ser repetido aqui.
+De 09/10 a 18/12/2026 o site com o EmDash ficou só em https://cpps-site.cpps-franca.workers.dev, enquanto `cpps.franca.unesp.br` apontava para o Pages. Desde 18/12/2026 ele responde no domínio e o workers.dev está desligado ([migração](#migração-para-o-domínio)). Os passos abaixo ficam como registro, para montar outro site do mesmo jeito.
 
 | Recurso | Nome |
 |---|---|
@@ -82,6 +82,12 @@ O `wrangler.jsonc` não fixa `EMDASH_SITE_URL` na produção: cada chave de aces
 ## Migração para o domínio
 
 Quando o conteúdo estiver pronto, como no guia [Move to a New Domain](https://docs.emdashcms.com/guides/change-domain/) do EmDash. Ensaie antes no ambiente de teste.
+
+**Estado em 18/12/2026.** Passos 2, 3, 4 e a parte do `workers_dev` do passo 6 feitos: a rota `cpps.franca.unesp.br/*` (zona `cppsunesp.org`) foi criada no painel, e não no `wrangler.jsonc`, porque uma lista de `routes` no arquivo substituiria as rotas do Worker a cada deploy; o `site:url` do EmDash é `https://cpps.franca.unesp.br`; e o workers.dev foi desligado. Pendências:
+
+- Só há um administrador (passo 1). Convide um segundo.
+- O Pages `site-cpps` ainda atende `cppsunesp.org` e `proxy.cppsunesp.org`, e `proxy.cppsunesp.org` é a origem de fallback dos custom hostnames da zona. Antes de apagar o projeto, confira quais hostnames dependem dessa origem e o que deve ficar em `cppsunesp.org`.
+- Merge na `main` e Workers Builds (passo 5).
 
 1. Antes: pelo menos dois administradores; todos que editam com a sessão aberta no workers.dev, porque é de lá que sai a passagem do login; o que mudou no site atual repetido aqui; e o ponto de restauração do banco anotado (`npx wrangler d1 time-travel info cpps-site`).
 2. Aponte `cpps.franca.unesp.br` para o Worker. O hostname é um custom hostname do Cloudflare for SaaS (CNAME para `proxy.cppsunesp.org`, na zona `cppsunesp.org`), então use uma **rota**, não um *custom domain*. Acrescente ao `wrangler.jsonc` e faça o deploy:

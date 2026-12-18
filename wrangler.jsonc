@@ -5,13 +5,15 @@
   "compatibility_date": "2026-10-01",
   "compatibility_flags": ["nodejs_compat"],
 
-  // Endereço do site: sem EMDASH_SITE_URL fixo. Até a migração, a produção atende
-  // em https://cpps-site.cpps-franca.workers.dev; a troca para o domínio é feita
-  // pelo admin (Settings → General → Change domain), como no guia "Move to a New
-  // Domain" do EmDash, e cada pessoa passa o login para o domínio com "Continue
-  // on…". Com o endereço fixo aqui, a passkey ficaria presa a ele e o login no
-  // workers.dev pararia na hora da troca. Não usar `siteUrl` no astro.config.mjs:
-  // ele vai embutido em todo build, inclusive nos previews.
+  // Endereço do site: https://cpps.franca.unesp.br, desde 18/12/2026, por uma rota
+  // (cpps.franca.unesp.br/*, zona cppsunesp.org) criada no painel, fora deste
+  // arquivo de propósito: com "routes" aqui, o deploy substituiria as rotas do
+  // Worker. Sem "routes", o deploy não mexe nelas. O endereço que o EmDash usa
+  // (site:url) fica no banco, trocado pelo admin (Settings → General → Change
+  // domain); não usar `siteUrl` no astro.config.mjs nem EMDASH_SITE_URL fixo.
+  // O workers.dev está desligado: o site só responde no domínio, e as passkeys
+  // criadas no workers.dev deixaram de servir.
+  "workers_dev": false,
 
   // Banco do EmDash, criado na região ENAM, a que o placement abaixo mira.
   "d1_databases": [
