@@ -97,7 +97,7 @@ Abra `http://localhost:4321/_emdash/admin` (use `localhost`, não `127.0.0.1`: p
 
 O banco (D1) e as imagens (R2) locais são simulados pelo Wrangler em `.wrangler/`; apague essa pasta para começar do zero. O assistente baixa as imagens do seed pela internet e, se um download falha, grava o campo vazio sem avisar: se alguma imagem não aparecer depois do assistente, confira a rede (DNS lento basta), apague `.wrangler/` e refaça.
 
-**Site novo.** O site com o EmDash já está no ar em https://cpps-site.cpps-franca.workers.dev, e é lá que o conteúdo é editado; o endereço oficial continua no site atual até a migração ([docs/deploy-e-redirects.md](docs/deploy-e-redirects.md#produção-antes-do-domínio)). Para experimentar sem mexer no conteúdo de verdade, há um ambiente de teste separado: [docs/ambiente-de-teste.md](docs/ambiente-de-teste.md).
+**Site no ar.** Desde 18/12/2026 o site com o EmDash responde em https://cpps.franca.unesp.br, e o admin fica em https://cpps.franca.unesp.br/_emdash/admin ([docs/deploy-e-redirects.md](docs/deploy-e-redirects.md#migração-para-o-domínio)). Para experimentar sem mexer no conteúdo de verdade, há um ambiente de teste separado: [docs/ambiente-de-teste.md](docs/ambiente-de-teste.md).
 
 ## Internacionalização
 
