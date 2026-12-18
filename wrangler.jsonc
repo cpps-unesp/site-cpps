@@ -5,13 +5,18 @@
   "compatibility_date": "2026-10-01",
   "compatibility_flags": ["nodejs_compat"],
 
-  // Endereço do site: sem EMDASH_SITE_URL fixo. Até a migração, a produção atende
-  // em https://cpps-site.cpps-franca.workers.dev; a troca para o domínio é feita
-  // pelo admin (Settings → General → Change domain), como no guia "Move to a New
-  // Domain" do EmDash, e cada pessoa passa o login para o domínio com "Continue
-  // on…". Com o endereço fixo aqui, a passkey ficaria presa a ele e o login no
-  // workers.dev pararia na hora da troca. Não usar `siteUrl` no astro.config.mjs:
-  // ele vai embutido em todo build, inclusive nos previews.
+  // Endereço do site: https://cpps.franca.unesp.br, desde 18/12/2026. O domínio
+  // chega ao Worker por uma rota (cpps.franca.unesp.br/*) e um custom hostname na
+  // zona cppsunesp.org, criados no painel da Cloudflare, e o endereço do EmDash
+  // está no banco (Change domain). NÃO ponha "routes" aqui: o deploy trocaria as
+  // rotas do painel pelas daqui. Sem EMDASH_SITE_URL fixo e sem `siteUrl` no
+  // astro.config.mjs, que iria embutido em todo build. Ver "Domínio" em
+  // docs/deploy-e-redirects.md.
+
+  // O site só responde no domínio: o endereço cpps-site.cpps-franca.workers.dev e
+  // as URLs de prévia de versão ficam desligados.
+  "workers_dev": false,
+  "preview_urls": false,
 
   // Banco do EmDash, criado na região ENAM, a que o placement abaixo mira.
   "d1_databases": [
@@ -56,6 +61,8 @@
   // teste" em docs/deploy-e-redirects.md.
   "env": {
     "teste": {
+      // O teste continua no workers.dev (a produção desliga o dela lá em cima).
+      "workers_dev": true,
       // A passkey de quem entra no admin de teste fica presa a este endereço.
       "vars": {
         "EMDASH_SITE_URL": "https://cpps-site-teste.cpps-franca.workers.dev",

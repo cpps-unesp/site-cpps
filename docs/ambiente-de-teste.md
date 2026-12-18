@@ -1,6 +1,6 @@
 # Ambiente de teste na Cloudflare
 
-Registro de como o ambiente de teste do EmDash foi montado em 08/10/2026 e do que o teste mostrou. Desde 09/10/2026 a produção existe à parte, em https://cpps-site.cpps-franca.workers.dev ([deploy-e-redirects.md](deploy-e-redirects.md#produção-antes-do-domínio)), e o teste serve só para experimentos: mudanças grandes, atualizações do EmDash e o ensaio da migração para o domínio.
+Registro de como o ambiente de teste do EmDash foi montado em 08/10/2026 e do que o teste mostrou. Desde 09/10/2026 a produção existe à parte, hoje em https://cpps.franca.unesp.br ([deploy-e-redirects.md](deploy-e-redirects.md#produção)), e o teste serve só para experimentos: mudanças grandes e atualizações do EmDash.
 
 ## O que existe
 
@@ -104,7 +104,7 @@ O mesmo teste confirmou que o Worker lê o `EMDASH_SITE_URL` das `vars` em tempo
 
 ## Pendências
 
-- Ensaiar aqui a migração para o domínio ([Migração para o domínio](deploy-e-redirects.md#migração-para-o-domínio)).
+- Ensaiar aqui mudanças de endereço ou de configuração do domínio ([Domínio](deploy-e-redirects.md#domínio)).
 - Decidir o plano da conta, gratuito ou pago, olhando a CPU.
 - Testar aqui as migrações no deploy (`runtime: "check"` com `emdash migrate`).
 - Pôr prazo e restringir à conta do CPPS o token da API, e apagá-lo quando não for mais usado.
