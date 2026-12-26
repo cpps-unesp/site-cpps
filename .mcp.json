@@ -6,7 +6,7 @@
     },
     "cpps-site": {
       "type": "http",
-      "url": "https://cpps-site.cpps-franca.workers.dev/_emdash/api/mcp"
+      "url": "https://cpps.franca.unesp.br/_emdash/api/mcp"
     }
   }
 }

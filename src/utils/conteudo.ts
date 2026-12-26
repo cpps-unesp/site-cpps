@@ -175,7 +175,7 @@ export async function getSobre(lang: SupportedLang) {
             reverse: data.invertido ?? false,
             texto: (data.paragrafos ?? []).map((p) => ({ conteudo: p.texto, check: p.check ?? false })),
             departamentos: data.lista && data.lista.length > 0 ? data.lista.map((l) => l.item) : undefined,
-            imagem: (data.imagens ?? []).map((i) => i.imagem).filter((i) => i !== undefined),
+            imagem: (data.imagens ?? []).map((i) => i.imagem).filter((i) => i != null),
           },
         ];
       })

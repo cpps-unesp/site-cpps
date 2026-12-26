@@ -81,9 +81,24 @@ import Footer from '../components/Footer.astro';
 import GitHubEditLink from '../components/GitHubEditLink.astro';
 import SearchModal from '../components/SearchModal.astro';
 import BackToTop from '../components/BackToTop.astro';
+import WebMcpSearch from 'emdash/ui/webmcp-search';
+import routeTranslations from '../i18n/routeTranslations';
 
 import '../styles/global.css';
----
+
+// Busca para agentes de IA no navegador (WebMCP): procura no português, que tem
+// todos os itens, e leva ao endereço da coleção no idioma da página (os caminhos
+// são traduzidos). Sobre, equipe, documentos, Café e projetos levam à página da
+// seção: os itens não têm id na página. Ver docs/agentes-no-site.md.
+const rota = (chave: string) => `/${lang}/${routeTranslations[chave][lang]}/`;
+const rotasBusca = {
+  noticias: `${rota('noticias')}:slug/`,
+  sobre: rota('institucional/sobre'),
+  equipe: rota('institucional/equipe'),
+  documentos: rota('institucional/documentos'),
+  cafe_episodios: rota('iniciativas/cafe-com-ciencia'),
+  projetos: rota('iniciativas/projetos-de-pesquisa'),
+};---
 
 <html lang={htmlLang} dir="ltr">
   <head>
@@ -146,6 +161,7 @@ import '../styles/global.css';
         document.documentElement.setAttribute('data-theme', themeToApply);
       })();
     </script>
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Índice para assistentes de IA" />
   </head>
 
   <body class="bg-base-100 text-base-content">
@@ -159,9 +175,10 @@ import '../styles/global.css';
         </div>
       )}
     </main>
-    <Footer aparencia={aparencia} />
+    <Footer aparencia={aparencia} lang={lang} />
     <BackToTop lang={lang} />
     <SearchModal lang={lang} texts={pageTexts} />
     <script type="module" src="/scripts/themeSwitcher.js"></script>
+    <WebMcpSearch collections={Object.keys(rotasBusca)} locale="pt" routeMap={rotasBusca} />
   </body>
 </html>

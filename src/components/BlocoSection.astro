@@ -29,8 +29,8 @@ const { blocos } = Astro.props;
     Object.values(blocos).map((bloco, index) => {
       const aplicarReverse = bloco.intercalar ? index % 2 === 1 : (bloco.reverse ?? false);
 
-      // Garante que imagem seja sempre array
-      const imagens = Array.isArray(bloco.imagem) ? bloco.imagem : [bloco.imagem];
+      // Garante que imagem seja sempre array, sem itens vazios (imagem apagada no admin vira null)
+      const imagens = (Array.isArray(bloco.imagem) ? bloco.imagem : [bloco.imagem]).filter((i) => i != null);
 
       return (
         <div

@@ -132,6 +132,7 @@
 - Output goes to `dist/client/` (static assets) and `dist/server/` (Worker + generated `wrangler.json`).
 - Deploy: Cloudflare Workers (see `docs/deploy-e-redirects.md`).
 - Site search uses EmDash (`/_emdash/api/search`) from `src/components/SearchModal.astro`; collections need `supports: ["search"]` and `searchable` fields in `seed/seed.json`.
+- AI agents of visitors: `/llms.txt` (`src/pages/llms.txt.ts`) and the `WebMcpSearch` in `src/layouts/BaseLayout.astro` (`rotasBusca`); a new EmDash collection with search also goes into `rotasBusca`. See `docs/agentes-no-site.md`.
 
 ## Known Gaps / TODO (for maintainers)
 

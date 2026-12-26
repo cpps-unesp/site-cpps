@@ -33,7 +33,7 @@ O assistente faz o que a pessoa faria no admin, com o mesmo papel dela. Ele não
 | **Claude (claude.ai, app de desktop ou celular)** | Adicionar como conector personalizado | Adicionar como conector personalizado | Não se aplica |
 | **Codex, Cursor, VS Code e outros** | Configurar no cliente (abaixo) | Configurar no cliente, se ele aceitar MCP por HTTP com OAuth | `npx skills add emdash-cms/skills` |
 
-Sessões do Claude Code na nuvem (claude.ai/code e os threads de projeto) podem não alcançar o endereço `*.workers.dev` do site, por causa da política de rede do ambiente. Nelas o MCP da documentação e as skills funcionam, mas para editar o conteúdo use o Claude Code local, uma máquina da rede da Unesp ou o claude.ai com o conector.
+Sessões do Claude Code na nuvem (claude.ai/code e os threads de projeto) só alcançam os endereços que a política de rede do ambiente libera. Nelas o MCP da documentação e as skills funcionam; para editar o conteúdo, use o Claude Code local ou o claude.ai com o conector, ou peça a quem administra o ambiente que libere `cpps.franca.unesp.br`.
 
 ### 2. Claude Code (recomendado para quem mexe no código)
 
@@ -64,12 +64,11 @@ Em planos de organização (Team, Enterprise), pode ser preciso que alguém com 
 
 | Ambiente | Endereço |
 |---|---|
-| Produção, até a migração | `https://cpps-site.cpps-franca.workers.dev/_emdash/api/mcp` |
-| Produção, depois da migração | `https://cpps.franca.unesp.br/_emdash/api/mcp` |
+| Produção | `https://cpps.franca.unesp.br/_emdash/api/mcp` |
 | Teste | `https://cpps-site-teste.cpps-franca.workers.dev/_emdash/api/mcp` |
 | Local (`npm run dev`) | `http://localhost:4321/_emdash/api/mcp` |
 
-O login vale para o endereço em que foi feito. Na troca do domínio (passo 3 da [migração](deploy-e-redirects.md#migração-para-o-domínio)), troque o endereço no `.mcp.json` e nos conectores e entre de novo.
+O login vale para o endereço em que foi feito. Quem tinha conectado pelo endereço antigo (workers.dev, desligado em 18/12/2026) precisa remover o conector e conectar de novo pelo domínio; no Claude Code, rode `/mcp` e faça o login outra vez.
 
 ## Como usar no dia a dia
 
@@ -96,6 +95,7 @@ O login vale para o endereço em que foi feito. Na troca do domínio (passo 3 da
 | `.claude/settings.json` | Registra o marketplace `emdash-cms/skills` e ativa o plugin `emdash` |
 | `AGENTS.md` | Regras deste repositório para qualquer assistente (lido também pelo Claude Code, Codex e Cursor) |
 | `docs/mcp-e-skills.md` | Este guia |
+| `docs/agentes-no-site.md` | O que o site oferece aos assistentes de IA de quem o visita (`/llms.txt`, busca WebMCP, `robots.txt`) |
 
 **MCP da documentação.** Público, só de leitura, uma ferramenta: `search_docs`, que devolve trechos da documentação com o link da fonte. Não lê nem altera o site. Detalhes: [docs.emdashcms.com/docs-mcp](https://docs.emdashcms.com/docs-mcp/).
 
@@ -119,7 +119,7 @@ Para pegar versões novas no Claude Code: `/plugin marketplace update emdash`. O
 Todo site de grupo feito a partir deste repositório deve sair com o mesmo apoio de IA. Ao criar o repositório do site novo:
 
 1. Copie `.claude/settings.json` sem mudança.
-2. Copie `.mcp.json` e troque o servidor do site: nome (`<grupo>-site`) e endereço (`https://<worker>.workers.dev/_emdash/api/mcp`, depois o domínio). Mantenha o `emdash-docs`.
+2. Copie `.mcp.json` e troque o servidor do site: nome (`<grupo>-site`) e endereço (`https://<worker>.workers.dev/_emdash/api/mcp` enquanto o site estiver só no workers.dev; o domínio, depois da troca, como foi feito aqui). Mantenha o `emdash-docs`.
 3. Copie a seção "EmDash: documentação, MCP e skills" do `AGENTS.md` e escreva as regras próprias do site (comandos, coleções, o que não pode entrar no repositório).
 4. Copie este guia e troque nomes, endereços e o nome do banco D1.
 5. Depois do primeiro deploy, quem cuida do site conecta o MCP uma vez e confere `/mcp`. Os editores do grupo adicionam os conectores no claude.ai (seção 3).
