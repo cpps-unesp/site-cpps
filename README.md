@@ -99,6 +99,10 @@ O banco (D1) e as imagens (R2) locais são simulados pelo Wrangler em `.wrangler
 
 **Site no ar.** O site com o EmDash está em https://cpps.franca.unesp.br desde 18/12/2026, e o admin fica em https://cpps.franca.unesp.br/_emdash/admin ([docs/deploy-e-redirects.md](docs/deploy-e-redirects.md#produção)). Para experimentar sem mexer no conteúdo de verdade, há um ambiente de teste separado: [docs/ambiente-de-teste.md](docs/ambiente-de-teste.md).
 
+## Apoio de IA
+
+O repositório já vem pronto para assistentes de IA (Claude Code, claude.ai, Codex, Cursor e outros): um MCP que pesquisa a documentação atual do EmDash, o MCP do próprio site, que lê e edita o conteúdo com a sua passkey, e as skills oficiais do EmDash para quem mexe no código. O que isso permite, o que configurar uma vez e como usar: [docs/mcp-e-skills.md](docs/mcp-e-skills.md). As regras para assistentes estão no [AGENTS.md](AGENTS.md).
+
 ## Internacionalização
 
 O site suporta 3 idiomas:
