@@ -21,7 +21,10 @@ jobs:
     if: >-
       github.event.pull_request.user.login == 'dependabot[bot]' &&
       github.actor == 'dependabot[bot]'
-    runs-on: ubuntu-latest
+    # CI só nos runners locais (regra do rafael, 30/12/2026); runner do GitHub
+    # só com autorização expressa dele. A variável CI_RUNNER (repo ou org)
+    # escolhe os rótulos, ex.: ["self-hosted","colabhd-franca"].
+    runs-on: ${{ fromJSON(vars.CI_RUNNER || '["self-hosted","linux"]') }}
     steps:
       - name: Fetch Dependabot metadata
         id: metadata
